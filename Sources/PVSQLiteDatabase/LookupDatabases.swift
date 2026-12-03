@@ -61,6 +61,17 @@ import os
         overrides.withLock { $0 = sources }
     }
 
+    /// Registers the database ZIPs under a resource folder in the host bundle.
+    /// A missing folder leaves the existing configuration intact. Individual ZIPs
+    /// are optional and are checked when their database is requested.
+    public static func configureBundledResources(in host: Bundle = .main, folderName: String = "LookupDatabases") {
+        guard let folder = host.url(forResource: folderName, withExtension: nil),
+              let resources = Bundle(url: folder) else { return }
+        configure(Dictionary(uniqueKeysWithValues: LookupDatabase.allCases.map {
+            ($0, .bundled(resources, resource: $0.defaultResourceName))
+        }))
+    }
+
     /// The source `database` will be read from.
     public static func source(for database: LookupDatabase) -> LookupDatabaseSource {
         overrides.withLock { $0[database] } ?? .bundled(.main, resource: database.defaultResourceName)
