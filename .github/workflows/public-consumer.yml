@@ -1,0 +1,15 @@
+name: Verify published package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run both database providers from the published frameworks
+        run: |
+          test "$GITHUB_REF_TYPE" = tag
+          Scripts/check-public-consumer.sh

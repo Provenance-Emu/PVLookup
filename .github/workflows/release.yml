@@ -34,3 +34,16 @@ jobs:
       ref: ${{ inputs.ref }}
       dry_run: ${{ inputs.dry_run }}
       modules: PVLookupLogging PVLookupTypes ROMMetadataProvider PVSQLiteDatabase TheGamesDB libretrodb OpenVGDB ShiraGame LibretroCheatDB PVLookup
+
+  verify-public-tag:
+    needs: release
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the consumer check at the published tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: gh workflow run public-consumer.yml --repo "$GITHUB_REPOSITORY" --ref "$VERSION"
