@@ -104,6 +104,6 @@ with the apps. An app that uses PVLookup takes those two from there as well: a p
 graph cannot hold that copy and the upstream packages at once. Lighter and swift-crypto
 are linked inside the frameworks that use them and are not part of any interface.
 
-The Lighter-generated schema files (`OpenVGDBSQL.swift`, `ShiraGameSQL.swift`) are
-internal. After regenerating them, strip `public` and `@inlinable` again and keep
+OpenVGDB queries PVSQLiteDatabase directly. ShiraGame uses the internal Lighter-generated
+schema in `ShiraGameSQL.swift`. After regenerating it, strip `public` and `@inlinable` again and keep
 `internal import Lighter`.

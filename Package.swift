@@ -52,9 +52,7 @@ let shared: [Target.Dependency] = [
     .product(name: "SQLite", package: "PVDependencies"),
     .product(name: "ZIPFoundation", package: "PVDependencies")
 ]
-// Used by one or two modules each, as `internal import`s: linked inside those modules'
-// frameworks and absent from their interfaces. Lighter does not compile with library
-// evolution, so it cannot be a shared framework.
+// ShiraGame uses Lighter for its generated schema. OpenVGDB queries PVSQLiteDatabase directly.
 let lighter: Target.Dependency = .product(name: "Lighter", package: "Lighter")
 let crypto: Target.Dependency = .product(name: "Crypto", package: "swift-crypto")
 
@@ -75,7 +73,7 @@ let sourceTargets: [Target] = [
     )),
     module(.target(
         name: "OpenVGDB",
-        dependencies: ["PVLookupLogging", "PVSQLiteDatabase", "PVLookupTypes", "ROMMetadataProvider", lighter] + shared,
+        dependencies: ["PVLookupLogging", "PVSQLiteDatabase", "PVLookupTypes", "ROMMetadataProvider"] + shared,
         exclude: ["Resources", "swiftgen.yml"]
     )),
     module(.target(
