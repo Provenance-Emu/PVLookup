@@ -20,7 +20,7 @@ public extension FileManager {
 
             #if DEBUG || TRACE_LOGGING
             DLOG("FileManager+Zip: Extraction complete")
-            print("FileManager+Zip: Destination contents: \(try contentsOfDirectory(atPath: destinationURL.path))")
+            DLOG("FileManager+Zip: Destination contents: \((try? contentsOfDirectory(atPath: destinationURL.path)) ?? [])")
             #endif
 
         } catch {
