@@ -4,6 +4,7 @@ import FoundationNetworking
 #endif
 import PVSystems
 import PVLookupTypes
+@_spi(PVLookup) import PVLookupLogging
 @_spi(PVLookup) import PVSQLiteDatabase
 
 /// Handles artwork URL construction and validation for libretro thumbnails
@@ -84,12 +85,7 @@ public struct LibretroArtwork {
 
     /// Helper to construct a single URL
     internal static func constructURL(systemName: String, gameName: String, type: ArtworkType) -> URL? {
-        #if DEBUG
-        print("\nLibretroArtwork URL construction:")
-        print("- System Name: \(systemName)")
-        print("- Game Name: \(gameName)")
-        print("- Type: \(type)")
-        #endif
+        DLOG("LibretroArtwork URL construction: system \(systemName), game \(gameName), type \(type)")
 
         guard var components = URLComponents(string: baseURL) else {
             return nil
@@ -114,12 +110,7 @@ public struct LibretroArtwork {
         // Create URL with properly encoded path
         components.percentEncodedPath = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path
 
-        #if DEBUG
-        print("- Folder: \(folder)")
-        print("- Game without ext: \(gameNameWithoutExt)")
-        print("- Path: \(path)")
-        print("- Final URL: \(components.url?.absoluteString ?? "nil")")
-        #endif
+        DLOG("LibretroArtwork URL: folder \(folder), path \(path), final \(components.url?.absoluteString ?? "nil")")
 
         return components.url
     }
