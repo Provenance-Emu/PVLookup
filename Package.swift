@@ -18,7 +18,7 @@ import PackageDescription
 // `main` always builds from source. The release workflow fills this in on the tagged
 // commit only, so it stays `nil` on every branch.
 // Set PV_BUILD_FROM_SOURCE=1 to build a tagged version from source instead.
-let binaryRelease: (version: String, checksums: [String: String])? = nil
+let binaryRelease: (version: String, checksums: [String: String])? = ("1.2.2", ["LibretroCheatDB": "b667c197b1322b0b596e685f7cab7eba86f11862f1cb5ab766d2304d19442d27", "OpenVGDB": "7f420c1164a4ba3470dbf138d218b2d8cf9b870ccc4ee79834f80d26dd797e0d", "PVLookup": "97859f7b59fb0d7fa20c4072dcb61146a9cfef5d2d925e26ad05c080f69b53ab", "PVLookupLogging": "d1bc2e640b763bb8801013ec587a1e2b9d77703d9686743173d353a7b23b5107", "PVLookupTypes": "b27d32b4923a3cec20440f0173b5398b59ff3e6b56052c4b64345d6008a8220c", "PVSQLiteDatabase": "22696e59effb47330ea25c4477a788bcc7a95c49603e794285e1be6549730728", "ROMMetadataProvider": "aa13fa2c70d5c13133523c83137bd27a500ffbf800fa9f75987af56cc521f0df", "ShiraGame": "c91c5b6cfc005a098aba4a0dd60c28ddd4ab314084119be3e1ea82f054c53052", "TheGamesDB": "f421dd52f6c9df3f5ddc063fd26bb52ebcf991b459aec501bb305f477e020676", "libretrodb": "efcddcd25281c2be0bae212998a445b4393d6c6c9d3f5b34bd6d8a17321f721b"])
 
 let environment = ProcessInfo.processInfo.environment
 let buildFromSource = binaryRelease == nil || environment["PV_BUILD_FROM_SOURCE"] != nil
