@@ -161,8 +161,9 @@ let package = Package(
     // Product names are the same in both modes, so consumers never change.
     products: buildFromSource ? sourceProducts : binaryProducts,
     dependencies: [
-        // 1.0.3 is the first PVSystems release with a usable prebuilt framework.
-        .package(url: "https://github.com/Provenance-Emu/PVSystems.git", .upToNextMajor(from: "1.0.3")),
+        // SystemIdentifier is @frozen. The release build and its consumers must agree on
+        // its case layout, including the discriminator for Optional.none.
+        .package(url: "https://github.com/Provenance-Emu/PVSystems.git", exact: "1.0.5"),
         // Prebuilt SQLite.swift and ZIPFoundation, shared with the apps. A graph cannot
         // hold these and the upstream packages at once.
         .package(url: "https://github.com/Provenance-Emu/PVDependencies.git", .upToNextMajor(from: "1.0.0"))
